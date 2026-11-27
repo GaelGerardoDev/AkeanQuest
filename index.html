@@ -75,7 +75,7 @@
       This app's browser can stop large downloads. <b>Open this page in Chrome</b> first, then tap Download.
       <a id="open-chrome" href="#">Open in Chrome</a>
     </div>
-    <a class="dl" id="dl" href="https://github.com/GaelGerardoDev/AkeanQuest/releases/latest/download/AkeanQuest.apk">
+    <a class="dl" id="dl" href="AkeanQuest.apk" download="AkeanQuest.apk" type="application/vnd.android.package-archive">
       ⬇ Download APK<small id="dl-meta">Android · about 35 MB</small>
     </a>
     <p class="desktop" id="desktop">On a computer? Open this page on your Android phone, or scan the QR code on our tarp.</p>
@@ -83,7 +83,7 @@
 
   <h2>Install in 3 steps</h2>
   <ol>
-    <li>Tap <b>Download APK</b> and wait until the download finishes (about 35 MB; use Wi-Fi if you can).</li>
+    <li>Tap <b>Download APK</b> and wait until the download finishes (about 35 MB; use Wi-Fi if you can). If your browser asks whether to keep the file, tap <b>Download</b> or <b>Keep</b>.</li>
     <li>Open the downloaded <b>AkeanQuest.apk</b>. If Android asks, allow your browser to <b>install unknown apps</b>.</li>
     <li>Tap <b>Install</b>, then <b>Open</b>. Mag kantigo it Akeanon!</li>
   </ol>
@@ -113,14 +113,13 @@
   if (/iPhone|iPad/i.test(ua)) {
     document.getElementById("dl-meta").textContent = "Android only · not available for iPhone";
   }
-  // Show the current version and exact size from the latest release.
-  fetch("https://api.github.com/repos/GaelGerardoDev/AkeanQuest/releases/latest")
+  // Show the version and size of the APK this site is serving (written by the deploy workflow).
+  fetch("latest.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || /iPhone|iPad/i.test(ua)) return;
-      var a = (j.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-      if (a) document.getElementById("dl-meta").textContent =
-        "Android · " + j.tag_name + " · " + Math.round(a.size / 1e6) + " MB";
+      document.getElementById("dl-meta").textContent =
+        "Android · " + j.version + " · " + Math.round(j.size / 1e6) + " MB";
     }).catch(function () {});
 </script>
 </body>

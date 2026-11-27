@@ -1,0 +1,51 @@
+# Publishes the download site, with the latest release's APK served from the site itself
+# (gaelgerardodev.github.io/AkeanQuest/AkeanQuest.apk). A plain, stable URL downloads more
+# reliably on phones than GitHub's redirecting release-asset links.
+# Runs on every published release, on pushes to main, and by hand.
+name: Deploy download site
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r screenshots _site/
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'AkeanQuest.apk' --dir _site
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          size=$(stat -c %s _site/AkeanQuest.apk)
+          echo "{\"version\":\"$tag\",\"size\":$size}" > _site/latest.json
+          cat _site/latest.json
+          ls -la _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
