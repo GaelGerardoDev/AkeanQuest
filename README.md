@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GaelGerardoDev/AkeanQuest/releases/latest/download/AkeanQuest.apk"><b>⬇ Download the latest APK</b></a>
+  <a href="https://gaelgerardodev.github.io/AkeanQuest/"><b>⬇ Download page</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/GaelGerardoDev/AkeanQuest/releases/latest/download/AkeanQuest.apk">Direct APK link</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/GaelGerardoDev/AkeanQuest/releases">All releases</a>
 </p>

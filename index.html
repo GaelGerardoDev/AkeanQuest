@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download AkeanQuest for Android</title>
+<meta name="description" content="AkeanQuest: an Android 2D role-playing game for learning Standard Akeanon vocabulary. Download the APK.">
+<meta property="og:title" content="Download AkeanQuest for Android">
+<meta property="og:description" content="An Android-Based 2D Role-Playing Game for Learning Standard Akeanon Vocabulary">
+<meta property="og:image" content="https://gaelgerardodev.github.io/AkeanQuest/screenshots/gameplay-dialogue.png">
+<meta name="theme-color" content="#8A3A45">
+<link rel="icon" href="screenshots/rose.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // Scanner apps (Facebook, Messenger, Instagram, LINE, Google app, other WebViews) open links in a
+  // built-in browser that kills large downloads. On Android, hand the page to Chrome once.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var android = /Android/i.test(ua);
+    var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|MicroMessenger|GSA\/|; wv\)/i.test(ua);
+    window.AQ_IN_APP = android && inApp;
+    if (window.AQ_IN_APP && location.search.indexOf("stay") === -1) {
+      var url = location.href.replace(/^https?:\/\//, "");
+      location.href = "intent://" + url + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+        encodeURIComponent(location.href.split("#")[0] + (location.search ? "&" : "?") + "stay=1") + ";end";
+    }
+  })();
+</script>
+<style>
+  :root { --red:#8A3A45; --red-dark:#6F2D37; --parchment:#FFD8A8; --gold:#FFC46B; --paper:#FFF4E3; --panel:#FBE6CA;
+          --cream:#FFFBF4; --brown:#5C4632; --ink:#3A2A14; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Alegreya Sans", system-ui, sans-serif; background: var(--paper); color: var(--brown); line-height: 1.45; }
+  header { background: var(--red); color: var(--cream); text-align: center; padding: 34px 20px 70px;
+           clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+  .rose { width: 104px; height: 104px; image-rendering: pixelated; border: 5px solid var(--gold); border-radius: 20px; transform: rotate(-5deg); }
+  h1 { font-family: "Alegreya SC", Georgia, serif; font-weight: 800; font-size: 46px; line-height: 1; color: #fff; margin-top: 14px; }
+  .tag { color: var(--parchment); font-size: 18px; max-width: 420px; margin: 8px auto 0; }
+  main { max-width: 480px; margin: -40px auto 0; padding: 0 18px 40px; }
+  .card { background: var(--cream); border-radius: 20px; padding: 22px; box-shadow: 0 6px 0 rgba(58,42,20,.12); }
+  .warn { display: none; background: var(--red); color: var(--cream); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; font-size: 17px; }
+  .warn b { color: var(--gold); }
+  .warn a { display: block; margin-top: 10px; text-align: center; background: var(--gold); color: var(--ink); border-radius: 12px;
+            padding: 12px; font-weight: 700; text-decoration: none; }
+  .dl { display: block; text-align: center; background: var(--red); color: #fff; text-decoration: none; border-radius: 16px;
+        padding: 18px; font-family: "Alegreya SC", Georgia, serif; font-weight: 800; font-size: 28px; box-shadow: 0 6px 0 var(--red-dark); }
+  .dl:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--red-dark); }
+  .dl small { display: block; font-family: "Alegreya Sans", sans-serif; font-weight: 500; font-size: 15px; color: var(--parchment); }
+  .desktop { display: none; text-align: center; font-size: 17px; margin-top: 14px; }
+  h2 { font-family: "Alegreya SC", Georgia, serif; font-size: 24px; color: var(--ink); margin: 26px 0 10px; }
+  ol { padding-left: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 0 0 12px 46px; font-size: 17px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+                  background: var(--gold); color: var(--ink); font-weight: 700; display: grid; place-items: center; }
+  ol b, p b { color: var(--ink); }
+  .note { font-size: 15px; background: var(--panel); border-radius: 14px; padding: 12px 14px; margin-top: 6px; }
+  .shots { display: grid; gap: 10px; margin-top: 8px; }
+  .shots img { width: 100%; border-radius: 12px; border: 4px solid #1F1A17; }
+  footer { text-align: center; font-size: 14px; padding: 10px 18px 30px; }
+  footer a { color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <img class="rose" src="screenshots/rose.png" alt="Rose, a character from AkeanQuest">
+  <h1>AkeanQuest</h1>
+  <p class="tag">An Android-Based 2D Role-Playing Game for Learning Standard Akeanon Vocabulary</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="warn" id="warn">
+      This app's browser can stop large downloads. <b>Open this page in Chrome</b> first, then tap Download.
+      <a id="open-chrome" href="#">Open in Chrome</a>
+    </div>
+    <a class="dl" id="dl" href="https://github.com/GaelGerardoDev/AkeanQuest/releases/latest/download/AkeanQuest.apk">
+      ⬇ Download APK<small id="dl-meta">Android · about 35 MB</small>
+    </a>
+    <p class="desktop" id="desktop">On a computer? Open this page on your Android phone, or scan the QR code on our tarp.</p>
+  </div>
+
+  <h2>Install in 3 steps</h2>
+  <ol>
+    <li>Tap <b>Download APK</b> and wait until the download finishes (about 35 MB; use Wi-Fi if you can).</li>
+    <li>Open the downloaded <b>AkeanQuest.apk</b>. If Android asks, allow your browser to <b>install unknown apps</b>.</li>
+    <li>Tap <b>Install</b>, then <b>Open</b>. Mag kantigo it Akeanon!</li>
+  </ol>
+  <p class="note">AkeanQuest is not on the Play Store, so Android may warn that it comes from an unknown source. That is normal for a game installed from here. If <b>Play Protect</b> asks, tap <b>Install anyway</b>.</p>
+
+  <h2>Inside the game</h2>
+  <div class="shots">
+    <img src="screenshots/gameplay-dialogue.png" alt="Tapping an Akeanon word in dialogue shows its meaning">
+    <img src="screenshots/habi-habi.png" alt="Habi-Habi vocabulary mini-game">
+  </div>
+</main>
+
+<footer>
+  A capstone project of the College of Computer Studies, Aklan State University – Kalibo.<br>
+  <a href="https://github.com/GaelGerardoDev/AkeanQuest/releases">All versions</a>
+</footer>
+
+<script>
+  var ua = navigator.userAgent || "";
+  if (window.AQ_IN_APP) {
+    document.getElementById("warn").style.display = "block";
+    var here = location.href.split("#")[0].replace(/[?&]stay=1/, "");
+    document.getElementById("open-chrome").href = "intent://" + here.replace(/^https?:\/\//, "") +
+      "#Intent;scheme=https;package=com.android.chrome;end";
+  }
+  if (!/Android|iPhone|iPad/i.test(ua)) document.getElementById("desktop").style.display = "block";
+  if (/iPhone|iPad/i.test(ua)) {
+    document.getElementById("dl-meta").textContent = "Android only · not available for iPhone";
+  }
+  // Show the current version and exact size from the latest release.
+  fetch("https://api.github.com/repos/GaelGerardoDev/AkeanQuest/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || /iPhone|iPad/i.test(ua)) return;
+      var a = (j.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+      if (a) document.getElementById("dl-meta").textContent =
+        "Android · " + j.tag_name + " · " + Math.round(a.size / 1e6) + " MB";
+    }).catch(function () {});
+</script>
+</body>
+</html>
